@@ -1,132 +1,162 @@
 <p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
+  <a href="https://nestjs.com/"><img src="https://nestjs.com/img/logo-small.svg" width="88" alt="NestJS" /></a>
 </p>
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+<h1 align="center">Bloggers API</h1>
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
+<p align="center">Серверное приложение для работы с постами и реакциями пользователей</p>
+
+<p align="center">
+  <a href="https://docs.nestjs.com/"><img src="https://img.shields.io/badge/NestJS-E0234E?logo=nestjs&logoColor=white" alt="NestJS" /></a>
+  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" /></a>
+  <a href="https://pnpm.io/"><img src="https://img.shields.io/badge/pnpm-F69220?logo=pnpm&logoColor=white" alt="pnpm" /></a>
 </p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-## Description
+<p align="center">
+  <a href="#start">Быстрый старт</a> ·
+  <a href="#tests">Тестирование</a> ·
+  <a href="#posts">Команды Nest CLI</a> ·
+  <a href="#deploy">Развёртывание</a>
+</p>
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+<a id="start"></a>
 
-## Project setup
+## Быстрый старт
 
-```bash
-$ pnpm install
-```
-
-## Compile and run the project
-
-```bash
-# development
-$ pnpm run start
-
-# watch mode
-$ pnpm run start:dev
-
-# production mode
-$ pnpm run start:prod
-```
-
-## Run tests
+Для работы с проектом необходимы Node.js и pnpm. Все команды выполняются из корневого каталога проекта.
 
 ```bash
-# unit tests
-$ pnpm run test
-
-# e2e tests
-$ pnpm run test:e2e
-
-# test coverage
-$ pnpm run test:cov
+pnpm install
+pnpm run start:dev
 ```
 
-## Deployment
+В режиме разработки приложение автоматически перезапускается при изменении исходного кода. Для однократного запуска без отслеживания изменений используется команда `pnpm run start`.
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+<a id="tests"></a>
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+## Тестирование
+
+| Команда | Назначение |
+|---|---|
+| `pnpm run test` | Запуск модульных тестов |
+| `pnpm run test:e2e` | Запуск сквозных тестов API |
+| `pnpm run test:cov` | Запуск тестов с формированием отчёта о покрытии кода |
+
+<a id="posts"></a>
+
+## Команды Nest CLI для модуля Posts
+
+Команды приведены в порядке создания компонентов. Пути указаны для стандартной конфигурации с `sourceRoot: "src"`. Для каждого компонента представлены две равнозначные формы команды. Достаточно выполнить одну из них.
+
+> Если компонент уже существует, соответствующий шаг следует пропустить. Для запуска локальной версии CLI вместо `nest` используется `pnpm exec nest`.
+
+### 1. Модуль постов
 
 ```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
+nest g mo posts
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+**Полная форма** · `nest generate module posts`  
+**Файл** · `src/posts/posts.module.ts`
 
-## Observability
+Команда создаёт класс `PostsModule` и добавляет его в массив `imports` родительского модуля. В стандартной структуре проекта родительским модулем является `AppModule`. Модуль создаётся первым, чтобы Nest CLI мог зарегистрировать в нём контроллер и сервисы.
 
-In production applications, observability is essential for understanding how your system behaves, detecting issues early, and maintaining reliable performance.
-
-[NestJS Observe](https://observe.nestjs.com) automatically instruments your NestJS application, giving you deep visibility into your system with minimal setup:
-
-- **Distributed tracing:** Follow requests across services and understand how they flow through your system.
-- **Waterfall analysis:** Visualize request execution and identify slow operations, bottlenecks, and unexpected delays.
-- **Performance analysis:** Analyze application performance in real time and quickly pinpoint areas that need optimization.
-- **Metrics:** Track key application and infrastructure metrics to understand system health and performance trends.
-- **Logging:** Centralize and correlate logs with traces and other telemetry to make debugging easier.
-- **Error tracking:** Detect errors quickly and investigate their root causes with the surrounding context.
-- **SLA monitoring:** Track service-level objectives and identify when your application is approaching or exceeding defined thresholds.
-- **Alarms and alerts:** Set up alerts for critical errors, performance degradation, SLA violations, and other anomalies so your team can react quickly.
-
-To add it to this project, run this and approve the code it prints at [observe.nestjs.com/link](https://observe.nestjs.com/link) - signing up for free if you have no account:
+### 2. Контроллер постов
 
 ```bash
-$ npx @nestjs/observe link
+nest g co posts/api/posts --flat --no-spec
 ```
 
-It installs `@nestjs/observe`, wires it into `AppModule` and `main.ts`, and writes the app key and secret into `.env`, which every `nest start` script (`start`, `start:dev`, `start:debug`) then loads. In production, set `OBSERVE_APP_KEY` and `OBSERVE_APP_SECRET` in the environment instead.
+**Полная форма** · `nest generate controller posts/api/posts --flat --no-spec`  
+**Файл** · `src/posts/api/posts.controller.ts`
 
-Or do it by hand:
+Команда создаёт класс `PostsController` и регистрирует его в массиве `controllers` модуля `PostsModule`. Контроллер отвечает за обработку HTTP-запросов. Для маршрута `GET /posts` обработчик передаёт параметры пагинации и сортировки в `PostsService.findMany()`.
+
+### 3. Сервис постов
 
 ```bash
-$ pnpm install @nestjs/observe
+nest g s posts/application/posts --flat --no-spec
 ```
 
-Then follow the [setup guide](https://docs.nestjs.com/observability/sdk) - it takes a single import and an app key.
+**Полная форма** · `nest generate service posts/application/posts --flat --no-spec`  
+**Файл** · `src/posts/application/posts.service.ts`
 
-The free plan needs no payment details and covers 300,000 events a month. You can also browse the [live demo](https://www.observe-demo.nestjs.com/dashboard) first - the whole dashboard over a busy service's data, with nothing to install.
+Команда создаёт класс `PostsService` с декоратором `@Injectable()` и регистрирует его в массиве `providers` модуля `PostsModule`. Сервис отвечает за формирование списка постов с учётом пагинации, статуса реакции текущего пользователя (`myStatus`) и последних лайков (`newestLikes`).
 
-## Resources
+### 4. Сервис лайков
 
-Check out a few resources that may come in handy when working with NestJS:
+```bash
+nest g s posts/application/post-likes --flat --no-spec
+```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Auto-instrument your application with [NestJS Observe](https://observe.nestjs.com). Distributed tracing, metrics, and logging made easy. Error tracking and performance monitoring for your NestJS applications.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+**Полная форма** · `nest generate service posts/application/post-likes --flat --no-spec`  
+**Файл** · `src/posts/application/post-likes.service.ts`
 
-## Support
+Команда создаёт класс `PostLikesService` с декоратором `@Injectable()` и регистрирует его в массиве `providers` модуля `PostsModule`. Метод `getNewestLikes(postId)` предназначен для получения трёх последних лайков поста и сопоставления их с логинами пользователей.
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+### 5. Репозиторий чтения
 
-## Stay in touch
+```bash
+nest g cl posts/repositories/posts-query.repository --flat --no-spec
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+**Полная форма** · `nest generate class posts/repositories/posts-query.repository --flat --no-spec`  
+**Файл** · `src/posts/repositories/posts-query.repository.ts`
 
-## License
+Команда создаёт класс `PostsQueryRepository`. Репозиторий предназначен для выборки постов (`find()`), подсчёта записей (`count()`) и получения реакции пользователя на конкретный пост (`findLikeByUserAndPost()`).
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+### 6. Репозиторий записи
+
+```bash
+nest g cl posts/repositories/posts-command.repository --flat --no-spec
+```
+
+**Полная форма** · `nest generate class posts/repositories/posts-command.repository --flat --no-spec`  
+**Файл** · `src/posts/repositories/posts-command.repository.ts`
+
+Команда создаёт класс `PostsCommandRepository`. Репозиторий предназначен для создания, обновления и удаления постов (`create()`, `update()`, `delete()`), а также для изменения статуса реакции пользователя (`setLikeStatus()`).
+
+### Регистрация зависимостей
+
+| Компонент | Место регистрации | Способ регистрации |
+|---|---|---|
+| `PostsModule` | `AppModule.imports` | Автоматически |
+| `PostsController` | `PostsModule.controllers` | Автоматически |
+| `PostsService`, `PostLikesService` | `PostsModule.providers` | Автоматически |
+| `PostsQueryRepository`, `PostsCommandRepository` | `PostsModule.providers` | Вручную |
+
+Генератор `class` создаёт пустой класс. Для внедрения репозиториев через конструктор необходимо добавить к каждому классу декоратор `@Injectable()` и зарегистрировать оба класса в `providers` модуля `PostsModule`.
+
+Обработчики маршрутов, методы сервисов и репозиториев, а также зависимости в конструкторах реализуются отдельно после генерации файлов.
+
+### Параметры генерации
+
+| Параметр | Действие |
+|---|---|
+| `--flat` | Создаёт файл в указанном каталоге без дополнительной вложенной папки |
+| `--no-spec` | Отключает создание файла тестов `.spec.ts` для компонента |
+| `--dry-run` | Показывает планируемые изменения без записи файлов на диск |
+
+[Справочник команд Nest CLI](https://docs.nestjs.com/cli/usages)
+
+<a id="deploy"></a>
+
+## Развёртывание
+
+### Сборка и запуск в рабочем окружении
+
+```bash
+pnpm run build
+pnpm run start:prod
+```
+
+### Публикация через Mau
+
+Для развёртывания приложения в AWS через [Mau](https://mau.nestjs.com/) доступны следующие команды.
+
+```bash
+pnpm add -g @nestjs/mau
+mau deploy
+```
+
+[Рекомендации NestJS по развёртыванию](https://docs.nestjs.com/deployment)
