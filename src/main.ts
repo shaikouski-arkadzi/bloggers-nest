@@ -10,6 +10,7 @@ async function bootstrap() {
       whitelist: true, // Удаляет входящие поля, у которых нет декораторов
     }),
   );
+  app.setGlobalPrefix('api');
   await app.listen(process.env.PORT ?? 3000);
 }
 void bootstrap();
