@@ -4,7 +4,7 @@ import { BlogInputDto } from '../dto/blog-input.dto';
 
 export type BlogDocument = HydratedDocument<BlogModel>;
 
-@Schema()
+@Schema({ collection: 'blogs' })
 export class BlogModel {
   @Prop()
   name: string;
