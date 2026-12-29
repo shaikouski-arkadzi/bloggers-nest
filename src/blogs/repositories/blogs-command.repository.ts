@@ -1,8 +1,18 @@
 import { Injectable } from '@nestjs/common';
-import type { BlogDocument } from '../db/blog.model';
+import { InjectModel } from '@nestjs/mongoose';
+import {
+  BlogModel,
+  type BlogDocument,
+  type BlogModelType,
+} from '../db/blog.model';
 
 @Injectable()
 export class BlogsCommandRepository {
+  constructor(
+    @InjectModel(BlogModel.name)
+    private readonly blogModel: BlogModelType,
+  ) {}
+
   async save(blog: BlogDocument): Promise<string> {
     try {
       const savedBlog = await blog.save();
@@ -12,5 +22,9 @@ export class BlogsCommandRepository {
       console.error('[blogs.save] Ошибка сохранения', error);
       throw error;
     }
+  }
+
+  async findById(id: string): Promise<BlogDocument | null> {
+    return this.blogModel.findById(id).exec();
   }
 }
