@@ -1,5 +1,6 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
-import { HydratedDocument } from 'mongoose';
+import { HydratedDocument, Model } from 'mongoose';
+import { BlogInputDto } from '../dto/blog-input.dto';
 
 export type BlogDocument = HydratedDocument<BlogModel>;
 
@@ -19,6 +20,21 @@ export class BlogModel {
 
   @Prop()
   createdAt: string;
+
+  static createBlog(this: Model<BlogModel>, input: BlogInputDto): BlogDocument {
+    return new this({
+      name: input.name,
+      description: input.description,
+      websiteUrl: input.websiteUrl,
+      isMembership: false,
+      createdAt: new Date().toISOString(),
+    });
+  }
 }
 
 export const BlogSchema = SchemaFactory.createForClass(BlogModel);
+
+BlogSchema.loadClass(BlogModel);
+
+export type BlogModelType = Model<BlogModel> &
+  Omit<typeof BlogModel, 'prototype'>;
