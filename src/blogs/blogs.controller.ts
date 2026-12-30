@@ -5,22 +5,22 @@ import {
   Post,
 } from '@nestjs/common';
 import { BlogsService } from './application/blogs.service';
-import { BlogsQueryRepository } from './repositories/blogs-query.repository';
+import { BlogsCommandRepository } from './repositories/blogs-command.repository';
 import { type BlogInputDto } from './dto/blog-input.dto';
-import { Blog } from './types';
+import { BlogModel } from './db/blog.model';
 
 @Controller('blogs')
 export class BlogsController {
   constructor(
     private readonly blogsService: BlogsService,
-    private readonly blogsQueryRepository: BlogsQueryRepository,
+    private readonly blogsCommandRepository: BlogsCommandRepository,
   ) {}
 
   @Post()
-  async createBlog(@Body() input: BlogInputDto): Promise<Blog> {
+  async createBlog(@Body() input: BlogInputDto): Promise<BlogModel> {
     const id = await this.blogsService.createBlog(input);
 
-    const blog = await this.blogsQueryRepository.findById(id);
+    const blog = await this.blogsCommandRepository.findById(id);
 
     if (!blog) {
       throw new InternalServerErrorException();
